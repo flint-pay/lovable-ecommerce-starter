@@ -1,0 +1,35 @@
+Add a mobile-friendly /shop page to my Lovable project in its existing style.
+Show a travel mug and a gift card in two columns, one column on phones.
+Keep existing Stripe flows untouched. Leave built-in payments off.
+Use no API keys, account connections, customer data, backend or database.
+Do not publish, create orders or make payments.
+
+Start with local fixtures, a $24 travel mug and a $10 gift card. Label
+this Local preview. Let me add multiple items to a sample cart, see the
+subtotal and remove items. Keep this cart in memory only. Clear it on
+reload and never send it to Flint. Do not add a checkout button to it.
+
+For a sandbox I will set the public shop ID in code. Use the sample only
+when the ID is empty. Never fall back to samples after an
+error. For a configured ID, replace the sample cart with hosted links.
+In the browser GET https://api.withflintpay.com/v1/shops/shop_replace_me/public
+using my shop ID, cache "no-store", credentials "omit" and redirect "error".
+Require HTTP success, response header Flint-Mode exactly "test", matching
+data.shop.shop_id, status "active", currency "USD" and data.shop.url equal
+to https://checkout.withflintpay.com/shop/ followed by that same shop ID.
+Allow null currency only for an empty listings array. Show no links in that case.
+Never log, cache or persist the response or resolution_context.
+
+Render data.listings as cards. Show each name as text. Require a fixed USD
+price with no sale_price_range and matching min and max unit prices. Format
+price_range.min_unit_price_money.amount from cents to dollars. Link available
+items to data.shop.url + "/p/" + listing.shop_listing_id. Label backorders.
+Show Sold out without a link when is_sold_out is true. Link View cart to
+data.shop.url + "/cart". Leave product options, stock checks, shipping,
+gift card codes and payment to Flint's hosted pages.
+
+On errors, including missing or live mode, show no shop links and offer retry.
+Show an empty state with no links when there are no listings. Test with mock
+responses only. Check keyboard navigation, mobile width, sold-out stock,
+both product destinations, the cart URL, failed requests and recovery.
+Show me a local preview and test results.
