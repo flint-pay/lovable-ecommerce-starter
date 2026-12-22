@@ -33,7 +33,7 @@ Open the local URL Vite prints. Add a mug, close the cart, then add a gift card.
 
 The [public shop read](https://developers.withflintpay.com/docs/guides/shops#read-the-shop) reserves no inventory. Flint handles options, shipping, gift card redemption and payment on its hosted pages. The sample cart has no checkout. The sandbox uses hosted links exclusively. A missing or live `Flint-Mode` header, inactive shop, unexpected checkout address, variable price or sale price hides all links. Check the shop settings and select **Try again**.
 
-This starter accepts only test shops on `checkout.withflintpay.com`. Before your first live Flint payment, you can [connect an eligible US Stripe account](https://developers.withflintpay.com/docs/guides/migrating-from-stripe#keep-your-stripe-account). [Flint fees](https://withflintpay.com/pricing#own-stripe) apply in addition to Stripe fees. Review [going live](https://developers.withflintpay.com/docs/guides/going-live) separately.
+This starter accepts only test shops. Before your first live Flint payment, you can [connect an eligible US Stripe account](https://developers.withflintpay.com/docs/guides/migrating-from-stripe#keep-your-stripe-account). [Flint fees](https://withflintpay.com/pricing#own-stripe) apply in addition to Stripe fees. Review [going live](https://developers.withflintpay.com/docs/guides/going-live) separately.
 
 ## Check your changes
 
