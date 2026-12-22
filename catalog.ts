@@ -29,8 +29,12 @@ export async function readShop(shopId: string, signal: AbortSignal): Promise<Cat
   if (!response.ok || response.headers.get("Flint-Mode") !== "test") throw new Error()
   const { data: { shop, listings } } = await response.json()
   if (shop.status !== "active" || shop.shop_id !== shopId ||
-      shop.url !== "https://checkout.withflintpay.com/shop/" + shopId ||
       typeof shop.name !== "string" || !Array.isArray(listings)) throw new Error()
+  // The shop's page ends in its ID or in a name such as moonrise-bakery, with nothing after it.
+  const { href, hostname, pathname } = new URL(shop.url)
+  const place = pathname.slice("/shop/".length)
+  const named = place.length >= 3 && place.length <= 40 && /^[a-z0-9]+(-[a-z0-9]+)*$/.test(place)
+  if (href !== "https://" + hostname + "/shop/" + place || (place !== shopId && !named)) throw new Error()
   if (shop.currency !== "USD" && !(shop.currency === null && listings.length === 0)) throw new Error()
 
   // Return display fields only. Never persist the response or its checkout context.
@@ -50,5 +54,5 @@ export async function readShop(shopId: string, signal: AbortSignal): Promise<Cat
         ? item.image.url : undefined,
     }
   })
-  return { name: shop.name, url: shop.url, items }
+  return { name: shop.name, url: href, items }
 }

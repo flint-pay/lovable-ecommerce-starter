@@ -15,8 +15,10 @@ error. For a configured ID, replace the sample cart with hosted links.
 In the browser GET https://api.withflintpay.com/v1/shops/shop_replace_me/public
 using my shop ID, cache "no-store", credentials "omit" and redirect "error".
 Require HTTP success, response header Flint-Mode exactly "test", matching
-data.shop.shop_id, status "active", currency "USD" and data.shop.url equal
-to https://checkout.withflintpay.com/shop/ followed by that same shop ID.
+data.shop.shop_id, status "active" and currency "USD". Require data.shop.url
+to be https with the path /shop/ plus one segment, either that same shop ID
+or a name of 3 to 40 lowercase letters, digits and single hyphens. Accept any
+hostname. Reject a port, credentials, query, fragment or longer path.
 Allow null currency only for an empty listings array. Show no links in that case.
 Never log, cache or persist the response or resolution_context.
 
